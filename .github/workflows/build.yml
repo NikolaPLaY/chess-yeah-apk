@@ -12,6 +12,8 @@ jobs:
           sudo apt-get update && sudo apt-get install -y git zip unzip openjdk-17-jdk autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake libffi-dev libssl-dev
           pip install buildozer cython==0.29.36
           buildozer init
+          sed -i "s/# android.build_tools_version = .*/android.build_tools_version = 34.0.0/" buildozer.spec
+          sed -i "s/# android.api = .*/android.api = 33/" buildozer.spec
           sed -i "s/title = .*/title = Chess Yeah/" buildozer.spec
           sed -i "s/package.name = .*/package.name = chessyeah/" buildozer.spec
           sed -i "s/source.include_exts = .*/source.include_exts = py,png,jpg,kv,atlas,ogg,wav,mp3/" buildozer.spec
